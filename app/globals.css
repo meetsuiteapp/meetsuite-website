@@ -1,0 +1,138 @@
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--ms-font-sans, system-ui, sans-serif);
+    background: var(--ms-surface-base, #0b0f14);
+    color: var(--ms-text-primary, #e8edf5);
+}
+
+.dev-auth-wrap {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.dev-auth-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 28px;
+    border-radius: 16px;
+    background: var(--ms-surface-raised, rgba(255, 255, 255, 0.04));
+    border: 1px solid var(--ms-border-subtle, rgba(255, 255, 255, 0.08));
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+.dev-auth-card h1 {
+    margin: 0 0 8px;
+    font-size: 1.35rem;
+    font-weight: 600;
+}
+
+.dev-auth-card p {
+    margin: 0 0 16px;
+    font-size: 0.9rem;
+    color: var(--ms-text-secondary, #9aa8bc);
+    line-height: 1.45;
+}
+
+.dev-auth-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.dev-auth-field label {
+    font-size: 0.85rem;
+    color: var(--ms-text-secondary, #9aa8bc);
+}
+
+.dev-auth-field input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--ms-border-subtle, rgba(255, 255, 255, 0.12));
+    background: rgba(0, 0, 0, 0.25);
+    color: inherit;
+    font: inherit;
+}
+
+.dev-auth-field input:focus {
+    outline: 2px solid var(--ms-accent, #5b9dff);
+    outline-offset: 1px;
+}
+
+.dev-auth-password-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.dev-auth-password-wrap input {
+    padding-right: 42px;
+}
+
+.dev-auth-password-toggle {
+    position: absolute;
+    right: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--ms-text-secondary, #9aa8bc);
+    cursor: pointer;
+}
+
+.dev-auth-password-toggle:hover:not(:disabled) {
+    color: var(--ms-text-primary, #e8edf5);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.dev-auth-password-toggle:focus-visible {
+    outline: 2px solid var(--ms-accent, #5b9dff);
+    outline-offset: 1px;
+}
+
+.dev-auth-password-toggle:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.dev-auth-error {
+    margin-bottom: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(220, 60, 60, 0.12);
+    border: 1px solid rgba(220, 60, 60, 0.35);
+    color: #ffb4b4;
+    font-size: 0.85rem;
+}
+
+.dev-auth-status {
+    text-align: center;
+    padding: 8px 0;
+}
+
+.dev-auth-status .spinner {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 3px solid rgba(255, 255, 255, 0.15);
+    border-top-color: var(--ms-accent, #5b9dff);
+    animation: dev-auth-spin 0.8s linear infinite;
+    margin: 0 auto 16px;
+}
+
+@keyframes dev-auth-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

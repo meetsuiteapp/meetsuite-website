@@ -1,0 +1,36 @@
+---
+description: MeetSuite Website — Figma HTML is canonical UI; stay in website scope only
+alwaysApply: true
+---
+
+# MeetSuite Website — Figma visual source of truth
+
+## Scope (strict)
+
+- Work **only** under `MeetSuite Website/`. **Never** edit `MeetSuite/` (desktop app) unless the user explicitly expands scope.
+- Stack: **Next.js 15 App Router**, TypeScript, Prisma/Postgres — no new frameworks.
+- Root dev for the monorepo remains `npm run dev`; website-only dev is `npm run dev` from `MeetSuite Website/`.
+
+## Visual authority
+
+- Canonical UI/UX/copy: `MeetSuite Website/figma design/*.html` (currently the marketing + auth + account single-page export).
+- Port CSS and class names **exactly** — do not Tailwind-redesign, reorder controls, or change marketing copy.
+- Preserve DOM structure and interactive behavior (scroll spy, tour tabs, pricing toggle, forms, auth flows).
+- Marketing hero/demo tiles and transcript fixtures in the landing page are **illustration only**, not live product data.
+
+## Live data (required on account and APIs)
+
+- Auth, profile, billing summary, and usage meters must come from **DB/API** with honest loading, empty, and error states.
+- Never present invented credits, call counts, or invoices as live unless backed by the database.
+- Checkout/Stripe/Razorpay, email reset, OAuth, and desktop download may be **honest placeholders** (toasts, empty states) until wired — no fake success.
+
+## Implementation notes
+
+- Shared marketing styles: `app/marketing/marketing-site.css` (extracted from figma HTML).
+- Prefer route-based auth (`/login`, `/signup`, `/account`) over hash routing while keeping the same visual layout as the HTML overlay.
+- Desktop sign-in handoff: preserve `/login?desktop=true` → `/desktop-callback` and existing IPC token APIs.
+
+## Testing
+
+- Run `npm run typecheck` and `npm run test` in `MeetSuite Website` before claiming routes are done.
+- Add vitest coverage for new auth/usage/contact APIs when behavior changes.

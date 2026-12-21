@@ -1,0 +1,97 @@
+[
+  {
+    "label": "Automatic (recommended)",
+    "kind": "default",
+    "supportsCaching": true,
+    "picker": true,
+    "notes": "Synced from OfferLetter Website/lib/ai-model-routing.ts. Routes Glance/Speak/Explain to mode models below."
+  },
+  {
+    "label": "GPT-5.2 Codex",
+    "kind": "custom",
+    "model": "openai-responses/gpt-5.2-codex",
+    "supportsCaching": true,
+    "picker": true,
+    "notes": "Vision/coding primary (OfferLetter visionCoding)."
+  },
+  {
+    "label": "Claude Opus 4.7",
+    "kind": "custom",
+    "model": "anthropic/claude-opus-4-7",
+    "supportsCaching": true,
+    "picker": true,
+    "notes": "Complex reasoning; vision/coding fallback (OfferLetter visionCodingFallback)."
+  },
+  {
+    "label": "Claude Sonnet 4.6",
+    "kind": "custom",
+    "model": "anthropic/claude-sonnet-4-6",
+    "supportsCaching": true,
+    "picker": true,
+    "notes": "Technical Q&A (OfferLetter technicalQa / fallback)."
+  },
+  {
+    "label": "GPT-5.4",
+    "kind": "custom",
+    "model": "openai/gpt-5.4",
+    "supportsCaching": true,
+    "picker": true,
+    "notes": "Behavioral / structured answers (OfferLetter behavioral)."
+  },
+  {
+    "label": "GPT-5.4 Mini",
+    "kind": "custom",
+    "model": "openai/gpt-5.4-mini",
+    "supportsCaching": true,
+    "picker": true,
+    "notes": "Short follow-ups (OfferLetter followUp)."
+  },
+  {
+    "label": "Fast",
+    "kind": "fast",
+    "model": "openai/gpt-5.4-mini",
+    "supportsCaching": true,
+    "picker": true,
+    "notes": "MeetSuite fast lane — same slug as OfferLetter followUp; override with REQUESTY_FAST_MODEL."
+  },
+  {
+    "label": "MeetSuite · Glance",
+    "kind": "glance",
+    "model": "openai/gpt-5.4-mini",
+    "supportsCaching": true,
+    "picker": false,
+    "notes": "UtteranceEnd auto-answer; override REQUESTY_GLANCE_MODEL."
+  },
+  {
+    "label": "MeetSuite · Speak",
+    "kind": "speak",
+    "model": "anthropic/claude-sonnet-4-6",
+    "supportsCaching": true,
+    "picker": false,
+    "notes": "Manual Ctrl+Enter; override REQUESTY_SPEAK_MODEL."
+  },
+  {
+    "label": "MeetSuite · Explain",
+    "kind": "explain",
+    "model": "openai/gpt-5.4",
+    "supportsCaching": true,
+    "picker": false,
+    "notes": "Chat tool longer answers; override REQUESTY_EXPLAIN_MODEL."
+  },
+  {
+    "label": "MeetSuite · Vision",
+    "kind": "custom",
+    "model": "openai-responses/gpt-5.2-codex",
+    "supportsCaching": true,
+    "picker": false,
+    "notes": "Screenshot solve primary; override REQUESTY_VISION_MODEL."
+  },
+  {
+    "label": "MeetSuite · Vision fallback",
+    "kind": "custom",
+    "model": "anthropic/claude-opus-4-7",
+    "supportsCaching": true,
+    "picker": false,
+    "notes": "Screenshot solve fallback; override REQUESTY_VISION_FALLBACK_MODEL."
+  }
+]
