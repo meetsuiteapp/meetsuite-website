@@ -1,3 +1,4 @@
+import { headers } from 'next/headers';
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import '@/app/marketing/marketing-site.css';
@@ -63,7 +64,8 @@ export const metadata: Metadata = {
     },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+    const nonce = (await headers()).get('x-nonce') ?? undefined;
     const vitalsOrigin = getSiteUrl().startsWith('http://localhost') ? null : (
         <>
             <link rel="dns-prefetch" href="https://vitals.vercel-insights.com" />
@@ -75,7 +77,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <html lang="en" className="js">
             <head>
                 {vitalsOrigin}
-                <SiteJsonLd />
+                <SiteJsonLd nonce={nonce} />
             </head>
             <body className={inter.className}>
                 <MarketingToastProvider>

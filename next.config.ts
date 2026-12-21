@@ -2,10 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { NextConfig } from 'next';
 
-/**
- * Baseline response headers for every route. A script-restricting Content-Security-Policy is intentionally not
- * set here: it needs a nonce/hash pass over Vercel Analytics and the video modal so it cannot break the site.
- */
+// Baseline for all routes. Middleware adds a unique script nonce on production pages.
 const securityHeaders = [
     { key: 'X-Content-Type-Options', value: 'nosniff' },
     { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },

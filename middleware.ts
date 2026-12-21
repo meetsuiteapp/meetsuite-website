@@ -16,14 +16,29 @@ export function middleware(request: NextRequest) {
         return NextResponse.next();
     }
     const hasSession = SESSION_COOKIES.some((name) => Boolean(request.cookies.get(name)?.value));
-    if (!hasSession) {
+    if (request.nextUrl.pathname.split('/')[1] === 'account' && !hasSession) {
         const login = new URL('/login', request.url);
         login.searchParams.set('next', request.nextUrl.pathname);
         return NextResponse.redirect(login);
     }
-    return NextResponse.next();
+    if (process.env.NODE_ENV !== 'production') return NextResponse.next();
+
+    // Next reads the request policy to nonce its bootstrap and streamed scripts.
+    const nonce = btoa(crypto.randomUUID());
+    const policy = [
+        "frame-ancestors 'none'", "base-uri 'self'", "object-src 'none'", "form-action 'self'",
+        "script-src 'nonce-" + nonce + "' 'strict-dynamic' 'self' https://va.vercel-scripts.com",
+        "script-src-attr 'none'",
+    ].join('; ');
+    const headers = new Headers(request.headers);
+    headers.set('Content-Security-Policy', policy);
+    headers.set('x-nonce', nonce);
+    const response = NextResponse.next({ request: { headers } });
+    response.headers.set('Content-Security-Policy', policy);
+    response.headers.set('Cache-Control', 'private, no-store');
+    return response;
 }
 
 export const config = {
-    matcher: ['/account/:path*', '/api/:path*'],
+    matcher: ['/api/:path*', '/((?!api/|_next/|_vercel/|.*\\..*).*)'],
 };
