@@ -1,6 +1,9 @@
 export function MarketingIconSymbols() {
     return (
         <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
+            <symbol id="dl" viewBox="0 0 24 24">
+                <path d="M12 3v12M7 10l5 5 5-5M5 20h14" />
+            </symbol>
             <symbol id="doc" viewBox="0 0 24 24">
                 <path d="M7 3h7l5 5v13H7z" />
                 <path d="M14 3v5h5M10 13h6M10 17h6" />

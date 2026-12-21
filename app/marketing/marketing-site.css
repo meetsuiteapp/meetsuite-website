@@ -229,3 +229,27 @@ dialog iframe,dialog video{width:100%;height:100%;border:0}
 .sw3 input:checked+span{background:var(--ac)}.sw3 input:checked+span::after{translate:20px 0}.sw3 input:focus-visible+span{outline:3px solid var(--ac);outline-offset:2px}
 .dc .fm{border:0;box-shadow:none;padding:0;background:none;max-width:420px}
 .ts{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom,0px));translate:-50% 20px;background:#2b2118;color:#fffcf6;padding:12px 20px;border-radius:12px;font-weight:600;font-size:.92rem;opacity:0;visibility:hidden;transition:.3s;z-index:120;box-shadow:var(--sh)}.ts.v{opacity:1;visibility:visible;translate:-50% 0}
+
+/* Hero helper line: the inline link keeps the muted note style */
+.note a{color:inherit;text-decoration:underline;text-underline-offset:3px;transition:color .2s}.note a:hover{color:var(--ac)}
+@media(max-width:560px){.note .sep{display:none}.note a{display:block;margin-top:4px}}
+
+/* Sub-pages (About, Legal, Blog, Download): same container as the header/footer, left-aligned, theme tokens only */
+.sp{padding:72px 0 8px;min-height:60vh}
+.sp h1{font-size:clamp(2rem,4.4vw,3.2rem)}
+.sp-lead{max-width:40em;margin:16px 0 0;color:var(--mu);font-size:1.1rem}
+.sp-body{max-width:44em;margin-top:20px;color:var(--mu)}
+.sp-body p{margin:0 0 16px}
+.sp-body a:not(.btn){color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.sp-body a:not(.btn):hover{color:var(--ac)}
+.sp h2.sp-h{font-size:1.25rem;letter-spacing:-.015em;margin:44px 0 0}
+.sp .gr{margin-top:24px}
+.sp .gr.two{grid-template-columns:repeat(2,1fr)}@media(max-width:760px){.sp .gr.two{grid-template-columns:1fr}}
+.sp .cd{display:flex;flex-direction:column;align-items:flex-start}
+.sp .cd p{margin:6px 0 0;color:var(--mu)}
+.sp .cd .btn{margin-top:18px}
+.sp .cd .fine{font-size:.86rem;margin-top:12px}
+.sp .cd.off{background:var(--alt)}.sp .cd.off:hover{transform:none;box-shadow:none;border-color:var(--ln)}.sp .cd.off:hover .mi{background:var(--bg);color:var(--ac)}.sp .cd.off .mi{background:var(--bg)}
+.sp .cd code{font-size:.8rem;word-break:break-all;color:var(--ink)}
+.sp .num{font-weight:800;font-size:1.05rem}
+.sp-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}

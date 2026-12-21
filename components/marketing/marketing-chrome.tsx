@@ -146,13 +146,23 @@ export function MarketingChrome({
                                         <span>Summaries, tasks and draft emails after every call.</span>
                                     </div>
                                 </a>
+                                <Link href="/download">
+                                    <div className="mi">
+                                        <svg className="ic">
+                                            <use href="#dl" />
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <b>Download the app</b>
+                                        <span>MeetSuite for Windows, next to your call.</span>
+                                    </div>
+                                </Link>
                             </div>
                         </div>
                         <a href={isHome ? '#demo' : '/#demo'}>Demo</a>
                         <a href={isHome ? '#usecases' : '/#usecases'}>Use cases</a>
                         <a href={isHome ? '#trust' : '/#trust'}>Security</a>
                         <a href={isHome ? '#pricing' : '/#pricing'}>Pricing</a>
-                        <Link href="/download">Download</Link>
                         <a href={isHome ? '#contact' : '/#contact'}>Contact</a>
                         <Link className="mo" href="/login">
                             Sign in

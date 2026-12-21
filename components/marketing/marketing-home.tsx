@@ -28,7 +28,11 @@ export function MarketingHome() {
                             Watch the demo
                         </a>
                     </div>
-                    <p className="note in">Free plan available. No credit card required.</p>
+                    <p className="note in">
+                        <span>Free plan available. No credit card required.</span>{' '}
+                        <span className="sep" aria-hidden="true">·</span>{' '}
+                        <Link href="/download">Download the app</Link>
+                    </p>
                     <HeroDesk />
                 </div>
             </section>
