@@ -33,6 +33,9 @@ export async function POST(request: NextRequest) {
             if (!user) throw new Error('Account unavailable');
             const now = Date.now();
             await tx.callSession.updateMany({ where: { userId: user.id, status: 'reserved', startedAt: { lt: new Date(now - RESERVATION_TTL_MS) } }, data: { status: 'expired' } });
+            // A meeting whose app closed without Stop must not stay "active" forever. It was charged correctly; its
+            // transcription time is genuinely unknown, so it is completed without a duration.
+            await tx.callSession.updateMany({ where: { userId: user.id, status: 'active', activatedAt: { lt: new Date(now - ACTIVE_MAX_MS) } }, data: { status: 'completed' } });
             const existing = await tx.callSession.findUnique({ where: { userId_desktopSessionId: { userId: user.id, desktopSessionId: body.id } } });
             if (existing) return { ok: existing.status === 'reserved' || existing.status === 'active', reason: 'ended' as const, status: existing.status };
             const pending = await tx.callSession.count({ where: { userId: user.id, status: 'reserved' } });

@@ -244,6 +244,22 @@ describe('desktop sign-in and metered meetings', () => {
         expect(await calls(b.id)).toBe(0);
     });
 
+    it('completes meetings abandoned without Stop after the live window, keeping the charge and an unknown duration', async () => {
+        const user = await createUser();
+        const headers = await desktopBearer(user.id);
+        const [stale, recent] = [crypto.randomUUID(), crypto.randomUUID()];
+        for (const id of [stale, recent]) { await start(headers, id); await finish(headers, id, 'activate'); }
+        await prisma.callSession.updateMany({ where: { desktopSessionId: stale }, data: { activatedAt: new Date(Date.now() - 13 * 3600_000) } });
+        expect(await status(stale)).toBe('active');
+        await start(headers, crypto.randomUUID()); // any new reservation runs the sweep
+        const row = await prisma.callSession.findFirstOrThrow({ where: { desktopSessionId: stale } });
+        expect(row.status).toBe('completed');
+        expect(row.sttSeconds).toBeNull();
+        expect(row.durationMin).toBeNull();
+        expect(await status(recent)).toBe('active'); // a meeting inside the window is untouched
+        expect(await calls(user.id)).toBe(2); // charges are never reversed
+    });
+
     it('measures transcription seconds on the server and totals them per billing period', async () => {
         const user = await createUser();
         await prisma.user.update({ where: { id: user.id }, data: { usagePeriodStart: new Date(Date.now() - 20 * 24 * 3600_000) } });

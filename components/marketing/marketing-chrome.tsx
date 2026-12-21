@@ -152,6 +152,7 @@ export function MarketingChrome({
                         <a href={isHome ? '#usecases' : '/#usecases'}>Use cases</a>
                         <a href={isHome ? '#trust' : '/#trust'}>Security</a>
                         <a href={isHome ? '#pricing' : '/#pricing'}>Pricing</a>
+                        <Link href="/download">Download</Link>
                         <a href={isHome ? '#contact' : '/#contact'}>Contact</a>
                         <Link className="mo" href="/login">
                             Sign in

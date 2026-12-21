@@ -51,6 +51,9 @@ export function MarketingFooter() {
                         <a className="l" href="/#demo">
                             Demo videos
                         </a>
+                        <Link className="l" href="/download">
+                            Download
+                        </Link>
                     </div>
                     <div>
                         <h5>Company</h5>
