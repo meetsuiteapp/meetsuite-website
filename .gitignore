@@ -6,3 +6,7 @@ node_modules/
 .turbo/
 .runtime/
 release/
+
+test-results/
+playwright-report/
+*.tsbuildinfo

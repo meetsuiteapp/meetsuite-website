@@ -1,0 +1,617 @@
+/* Dev-only layout for state-sheet parity checks — not application chrome */
+
+html.harness,
+html.harness body {
+  margin: 0;
+  background: var(--sand-200);
+  user-select: auto;
+  padding: 24px 16px;
+}
+
+.harness .sheet {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.harness h1 {
+  font-size: var(--fs-24);
+  font-weight: 500;
+  margin: 0 0 4px;
+}
+
+.harness h2.harness-section {
+  font-size: var(--fs-11);
+  letter-spacing: var(--ls-section);
+  text-transform: uppercase;
+  color: var(--text-3);
+  font-weight: 500;
+  margin: 32px 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--sand-500);
+}
+
+.harness .sub {
+  color: var(--text-2);
+  font-size: var(--fs-13);
+  margin: 0 0 20px;
+}
+
+.harness h2 {
+  font-size: var(--fs-14);
+  font-weight: 500;
+  margin: 28px 0 10px;
+}
+
+.harness .panel {
+  padding: var(--s-4);
+  border-radius: var(--r-card);
+  border: 1px solid var(--sand-600);
+  background: rgb(var(--glass-rgb) / var(--alpha-setup));
+}
+
+.harness .row {
+  margin-bottom: var(--s-4);
+}
+
+.harness .row:last-child {
+  margin-bottom: 0;
+}
+
+.harness .rl {
+  font-size: var(--fs-11);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin-bottom: 8px;
+}
+
+.harness .grid6 {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+.harness .cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.harness .cap {
+  font-size: var(--fs-11);
+  color: var(--text-3);
+  text-align: center;
+}
+
+/* State sheet 1 demo states (static) */
+.harness .st-hover.ms-btn--primary { background: #3d3024; }
+.harness .st-press.ms-btn--primary { background: #1c150f; transform: scale(0.98); }
+.harness .st-hover.ms-btn--accent { background: var(--accent-hover); }
+.harness .st-press.ms-btn--accent { background: var(--accent-active); transform: scale(0.98); }
+.harness .st-hover.ms-btn--secondary { background: #fff; border-color: var(--sand-700); }
+.harness .st-press.ms-btn--secondary { background: var(--sand-300); transform: scale(0.98); }
+.harness .st-hover.ms-btn--danger { background: var(--danger-bg); }
+.harness .st-press.ms-btn--danger { background: #f1c9c4; transform: scale(0.98); }
+.harness .st-focus { box-shadow: 0 0 0 3px var(--accent-ring); }
+.harness .st-hover.ms-icon-btn { background: var(--sand-350); color: var(--text-1); }
+.harness .st-press.ms-icon-btn { background: var(--sand-350); transform: scale(0.96); }
+.harness .st-chover.ms-icon-btn--close { background: var(--close-hover); }
+.harness .st-bhover.ms-icon-btn--bare { background: var(--sand-300); }
+.harness .tb-stop { background: var(--danger-bg); color: var(--danger-text); }
+.harness .st-stophover.tb-stop { background: #f1c9c4; }
+.harness .st-thover.ms-toolbar-btn { background: rgba(255, 255, 255, 0.85); }
+.harness .st-tpress.ms-toolbar-btn { background: rgba(255, 255, 255, 0.95); transform: scale(0.97); }
+.harness .st-shover.ms-toolbar-btn--start { background: var(--accent-hover); }
+.harness .st-spress.ms-toolbar-btn--start { background: var(--accent-active); transform: scale(0.97); }
+
+.harness .tbbg {
+  padding: 16px;
+  border-radius: var(--r-panel);
+  background: linear-gradient(135deg, #3b4a5a, #26313c);
+}
+
+.harness .tbbg .ms-toolbar-btn,
+.harness .tbbg .ms-dot {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+/* Sheets 2–8 layout (ported from Figma HTML state sheets) */
+.harness .bg {
+  background: linear-gradient(135deg, #9a8f7d, #6f7a86);
+  border-radius: var(--r-card);
+  padding: 20px;
+}
+
+.harness .panel.sheet-panel {
+  background: rgb(var(--glass-rgb) / 0.94);
+  border: 1px solid var(--sand-600);
+  border-radius: var(--r-card);
+  padding: 20px;
+}
+
+.harness .grid.harness-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 22px 24px;
+  align-items: start;
+}
+
+.harness .grid.harness-grid--fields {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+}
+
+.harness .grid.harness-grid--dropdowns {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+}
+
+.harness .grid.harness-grid--response {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+}
+
+.harness .grid.harness-grid--upload {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+}
+
+.harness .cell .tag,
+.harness .tag {
+  font-size: var(--fs-11);
+  color: var(--accent-text);
+  background: var(--accent-bg);
+  align-self: flex-start;
+  border-radius: var(--r-chip);
+  padding: 1px 8px;
+}
+
+.harness .scroll-row {
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.harness .bg .rl {
+  font-size: var(--fs-12);
+  color: #fffcf6;
+  margin-bottom: 8px;
+}
+
+.harness .bg .row {
+  margin-bottom: 18px;
+}
+
+.harness .bg .row:last-child {
+  margin-bottom: 0;
+}
+
+.harness .tchip {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: var(--r-pill);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-12);
+  white-space: nowrap;
+}
+
+.harness .tchip.ok {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.harness .tchip.warn {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+}
+
+.harness .tchip.bad {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+.harness .tchip.mut {
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--text-2);
+}
+
+.harness .pd {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-3);
+  display: inline-block;
+}
+
+.harness .pd.ok {
+  background: var(--success);
+  animation: ms-pulse 1.6s infinite;
+}
+
+.harness .pd.bad {
+  background: var(--danger);
+}
+
+.harness .tb-stop {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+.harness .tb-stop:disabled {
+  background: rgba(255, 255, 255, 0.4);
+  color: var(--text-4);
+}
+
+.harness .tb-retry {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 500;
+}
+
+.harness .ms-spinner.sm {
+  width: 11px;
+  height: 11px;
+  border-width: 2px;
+}
+
+.harness .rail {
+  gap: 6px;
+}
+
+.harness .seg {
+  display: inline-flex;
+  background: var(--sand-400);
+  border-radius: var(--r-pill);
+  padding: 2px;
+}
+
+.harness .seg span {
+  padding: 0 12px;
+  height: 24px;
+  line-height: 24px;
+  font-size: var(--fs-12);
+  color: var(--text-2);
+  border-radius: var(--r-pill);
+}
+
+.harness .seg .on {
+  background: #fff;
+  color: var(--text-1);
+  font-weight: 500;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.harness .rg {
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.harness .bg .ms-toolbar {
+  -webkit-app-region: no-drag;
+}
+
+.harness .bg .ms-toolbar-btn svg {
+  flex: none;
+}
+
+.harness .bg .ms-toolbar-btn {
+  white-space: nowrap;
+}
+
+/* Sheet 3 fields */
+.harness .ms-input.st-hover,
+.harness .ms-textarea.st-hover {
+  background: var(--field-bg-hover);
+  border-color: var(--sand-700);
+}
+
+.harness .ms-input.st-focus,
+.harness .ms-textarea.st-focus {
+  background: var(--sand-50);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+.harness .ms-input-wrap.is-focus > i {
+  color: var(--accent);
+}
+
+/* Sheet 4 dropdowns */
+.harness .ms-select__trigger.st-h {
+  background: var(--field-bg-hover);
+  border-color: var(--sand-700);
+}
+
+.harness .ms-menu.open {
+  position: static !important;
+  margin-top: 6px;
+  animation: none !important;
+}
+
+.harness .ms-menu-item.st-h {
+  background: var(--sand-300);
+}
+
+.harness .ms-menu-item.st-dh {
+  background: var(--danger-bg);
+}
+
+.harness .ms-menu-item.sub {
+  padding-left: 35px;
+  font-size: var(--fs-12);
+  color: var(--text-2);
+}
+
+.harness .rot {
+  display: inline-grid;
+  color: var(--text-3);
+  transition: transform var(--dur-base);
+}
+
+.harness .rot.up {
+  transform: rotate(180deg);
+}
+
+.harness .em {
+  padding: 6px 10px 8px;
+  font-size: var(--fs-13);
+  color: var(--text-2);
+}
+
+.harness .us {
+  padding: 2px 10px 8px;
+  font-size: var(--fs-11);
+  color: var(--text-3);
+}
+
+/* Sheet 5 */
+.harness .ms-toggle.st-h {
+  background: #cdbfa8;
+}
+
+.harness .ms-toggle[aria-checked='true'].st-h {
+  background: var(--accent-hover);
+}
+
+.harness .ms-toggle.st-f {
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+.harness .ms-segmented__item.st-h {
+  color: var(--text-1);
+}
+
+.harness .ms-segmented__item.st-f {
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+.harness .ms-slider.st-f::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+.harness .srow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--sand-500);
+}
+
+.harness .srow:last-child {
+  border: 0;
+}
+
+.harness .sl {
+  font-size: var(--fs-14);
+}
+
+.harness .srow:has(:disabled) .sl {
+  color: var(--text-4);
+}
+
+.harness .wr {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Sheet 6 */
+.harness .ms-upload[data-state='empty'].st-h {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+
+.harness .ms-upload__icon.c {
+  margin: 0 auto 8px;
+}
+
+.harness .u1 {
+  font-size: var(--fs-14);
+  font-weight: 500;
+}
+
+.harness .bar {
+  height: 4px;
+  border-radius: 4px;
+  background: #f0dfae;
+  overflow: hidden;
+}
+
+.harness .bar i {
+  display: block;
+  width: 40%;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--warning);
+  animation: harness-slide 1.4s ease-in-out infinite;
+}
+
+@keyframes harness-slide {
+  0% {
+    margin-left: -40%;
+  }
+  100% {
+    margin-left: 100%;
+  }
+}
+
+.harness .stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.harness .mini {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.harness .mini .ms-upload__icon {
+  width: 32px;
+  height: 32px;
+}
+
+.harness .pk {
+  max-width: 460px;
+}
+
+/* Sheet 7 */
+.harness .strip {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+  font-size: var(--fs-12);
+  border-radius: var(--r-btn);
+  padding: 6px 10px;
+  margin-bottom: 10px;
+}
+
+.harness.sheet-wide {
+  max-width: 1040px;
+}
+
+/* Sheet 8 */
+.harness .ms-tooltip.st {
+  position: static;
+  align-self: flex-start;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  animation: none;
+}
+
+.harness .kk {
+  font-family: var(--font-mono);
+  font-size: var(--fs-11);
+  background: rgba(255, 252, 246, 0.18);
+  border-radius: var(--r-chip);
+  padding: 1px 6px;
+}
+
+.harness .wrapc {
+  position: relative;
+  display: inline-flex;
+}
+
+.harness .ms-tooltip.tb {
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  animation: none;
+}
+
+.harness .ctx {
+  padding-bottom: 44px;
+}
+
+.harness .ms-toolbar-btn.st-h {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.harness .ms-toast.static {
+  position: static;
+  max-width: 100%;
+  animation: none;
+}
+
+.harness .ms-toast .ti {
+  display: inline-grid;
+  flex: none;
+}
+
+.harness .ms-toast.ts {
+  background: var(--success);
+}
+
+.harness .ms-toast.tw {
+  background: var(--warning);
+}
+
+.harness .ta {
+  margin-left: auto;
+  border: 0;
+  background: rgba(255, 252, 246, 0.18);
+  color: inherit;
+  border-radius: var(--r-chip);
+  padding: 3px 10px;
+  font-size: var(--fs-12);
+}
+
+.harness .bn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--r-panel);
+  font-size: var(--fs-13);
+}
+
+.harness .b1 {
+  background: var(--accent-bg);
+  color: var(--accent-text);
+}
+
+.harness .b2 {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+}
+
+.harness .bt {
+  flex: 1;
+}
+
+.harness .ms-btn_x {
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  border-radius: var(--r-btn);
+  padding: 3px 10px;
+  font-size: var(--fs-12);
+}
+
+/* Screen 1 dot harness */
+.harness .dot-row {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.harness .p0-gallery-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-13);
+}
+
+.harness .p0-gallery-table th,
+.harness .p0-gallery-table td {
+  border: 1px solid var(--sand-600);
+  padding: 8px 10px;
+  text-align: left;
+}
+
+.harness .p0-gallery-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  font-size: var(--fs-13);
+  color: var(--text-2);
+}

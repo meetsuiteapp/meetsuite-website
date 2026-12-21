@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import path from 'node:path';
 import type { NextConfig } from 'next';
 
@@ -19,8 +20,9 @@ const nextConfig: NextConfig = {
     reactStrictMode: true,
     poweredByHeader: false,
     transpilePackages: ['@business-suite/contracts', '@business-suite/speech-policy'],
-    // The npm workspace hoists dependencies to the monorepo root; Turbopack must resolve from there.
-    turbopack: { root: path.join(__dirname, '..') },
+    // Inside the Business Suite monorepo the npm workspace hoists dependencies to the repo root, so Turbopack must
+    // resolve from there. As a standalone repo (e.g. on Vercel) the project folder itself is the root.
+    turbopack: { root: fs.existsSync(path.join(__dirname, '..', 'turbo.json')) ? path.join(__dirname, '..') : __dirname },
     async headers() {
         return [{ source: '/:path*', headers: securityHeaders }];
     },

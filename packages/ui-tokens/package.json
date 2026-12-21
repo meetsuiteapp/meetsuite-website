@@ -1,0 +1,9 @@
+{
+  "name": "@business-suite/ui-tokens",
+  "version": "0.0.1",
+  "private": true,
+  "exports": {
+    "./meetsuite-design-system.css": "./meetsuite-design-system.css",
+    "./dev-harness.css": "./dev-harness.css"
+  }
+}
