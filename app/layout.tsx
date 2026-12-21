@@ -16,7 +16,7 @@ import {
     SITE_DESCRIPTION,
     SITE_NAME,
 } from '@/lib/seo/constants';
-import { getSiteUrl, SITE_URL_FALLBACK } from '@/lib/site-url';
+import { getSiteUrl } from '@/lib/site-url';
 
 const inter = Inter({
     subsets: ['latin'],
@@ -25,7 +25,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? SITE_URL_FALLBACK),
+    metadataBase: new URL(getSiteUrl()),
     applicationName: SITE_NAME,
     title: {
         default: `${SITE_DEFAULT_TITLE} | ${SITE_NAME}`,

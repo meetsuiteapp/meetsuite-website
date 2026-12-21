@@ -171,3 +171,6 @@ Session cookies: `httpOnly`, `sameSite=lax`, `secure` in production.
 | Production billing/subscription in token | Deferred to Phase 2 |
 
 **Phase 2 prod:** PKCE authorization code flow, real IdP, OS keychain token storage, no token-in-URL in production builds where avoidable.
+
+## Deploying
+See [VERCEL_DEPLOY.md](VERCEL_DEPLOY.md).
