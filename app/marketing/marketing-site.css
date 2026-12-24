@@ -150,6 +150,7 @@ details p{margin:12px 0 0;color:var(--mu)}
 .soc{display:flex;gap:10px;margin-top:8px}
 .soc a{width:42px;height:42px;border-radius:50%;border:1px solid var(--ln);display:grid;place-items:center;color:var(--mu);transition:.25s;background:var(--bg)}
 .soc a:hover{background:var(--ac);border-color:var(--ac);color:var(--onac);transform:translateY(-3px)}
+.soc a svg{width:20px;height:20px;fill:currentColor;stroke:none}
 .fm{background:var(--bg);border:1px solid var(--ln);border-radius:18px;padding:28px;box-shadow:var(--sh);display:grid;gap:16px}
 .fm .r2{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:560px){.fm .r2{grid-template-columns:1fr}}
 .fm label{font-size:.88rem;font-weight:600;display:grid;gap:6px}
