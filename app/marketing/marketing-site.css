@@ -146,7 +146,7 @@ details[open] summary::after{transform:rotate(45deg)}
 details p{margin:12px 0 0;color:var(--mu)}
 .ct{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;margin-top:48px;text-align:left;align-items:start}
 @media(max-width:860px){.ct{grid-template-columns:1fr}}
-.ci{display:grid;gap:18px}.ci div{display:flex;gap:14px;align-items:flex-start}.ci b{display:block}.ci span{color:var(--mu);font-size:.94rem}
+.ci{display:grid;gap:18px}.ci div{display:flex;gap:14px;align-items:flex-start}.ci .mi{display:grid;place-items:center}.ci b{display:block}.ci span{color:var(--mu);font-size:.94rem}
 .soc{display:flex;gap:10px;margin-top:8px}
 .soc a{width:42px;height:42px;border-radius:50%;border:1px solid var(--ln);display:grid;place-items:center;color:var(--mu);transition:.25s;background:var(--bg)}
 .soc a:hover{background:var(--ac);border-color:var(--ac);color:var(--onac);transform:translateY(-3px)}
