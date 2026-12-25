@@ -167,6 +167,14 @@ export function MarketingChrome({
                         <Link className="mo" href="/login">
                             Sign in
                         </Link>
+                        <Link
+                            className="mo p"
+                            href={session ? '/' : '/signup'}
+                            data-out={session ? '1' : undefined}
+                            onClick={headerCtaClick}
+                        >
+                            {session ? 'Sign out' : 'Start free trial'}
+                        </Link>
                     </div>
                     <div className="act">
                         <button type="button" className="sq tt" aria-label="Toggle theme" onClick={toggleTheme}>

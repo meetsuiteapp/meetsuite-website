@@ -48,7 +48,7 @@ nav{display:flex;align-items:center;justify-content:space-between;height:68px;ga
 .btn.p{background:var(--ac);border-color:var(--ac);color:var(--onac)}.btn.p:hover{background:var(--ach);border-color:var(--ach)}
 .btn.l{padding:14px 26px;font-size:1rem}
 .btn .tri{border-left:9px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}
-@media(max-width:940px){.links{position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;gap:2px;padding:14px 22px 20px;background:var(--bg);border-bottom:1px solid var(--ln);display:none}.links.o{display:flex}.hb{display:grid}.act .gh{display:none}.menu{position:static;opacity:1;visibility:visible;translate:none;box-shadow:none;border:0;padding:0 0 0 8px;min-width:0}.menu span{display:none}}
+@media(max-width:940px){.links{position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;gap:2px;padding:14px 22px 20px;background:var(--bg);border-bottom:1px solid var(--ln);display:none}.links.o{display:flex}.hb{display:grid}.act .gh{display:none}.menu{position:static;opacity:1;visibility:visible;translate:none;box-shadow:none;border:0;padding:0 0 0 8px;min-width:0}.menu span{display:none}.act .btn.p{display:none}.links a.mo.p{display:block;text-align:center;background:var(--ac);border-color:var(--ac);color:var(--onac);margin-top:10px;padding:12px}}
 .hero{padding:72px 0 0;position:relative;overflow:hidden;isolation:isolate}
 .hero::before{content:"";position:absolute;inset:-10% -10% 45% -10%;background:radial-gradient(60% 70% at 50% 0,var(--soft),transparent 70%);z-index:-1}
 .badge{display:inline-flex;gap:10px;align-items:center;padding:6px 14px 6px 7px;border:1px solid var(--ln);border-radius:99px;background:var(--bg);font-size:.88rem;font-weight:500;margin-bottom:26px;transition:border-color .2s,box-shadow .2s}
@@ -180,11 +180,11 @@ dialog iframe,dialog video{width:100%;height:100%;border:0}
 .js .rv{opacity:0;translate:0 24px;transition:opacity .7s,translate .7s}.js .rv.v{opacity:1;translate:0 0}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;translate:none}}
 [hidden]{display:none!important}
-.mo{display:none}@media(max-width:940px){.mo{display:block}}
+.mo{display:none}.links a.mo{display:none}@media(max-width:940px){.mo{display:block}.links a.mo{display:block}}
 .au{position:fixed;inset:0;z-index:80;background:var(--bg);overflow:auto;display:none;padding-top:env(safe-area-inset-top,0px)}
 .au.o{display:block;animation:up .35s}
 .ag{display:grid;grid-template-columns:1fr 1fr;min-height:100vh}
-@media(max-width:900px){.ag{grid-template-columns:1fr}.al{display:none}}
+@media(max-width:900px){.ag{grid-template-columns:1fr}.ag .al{display:none}}
 .al{background:#262b36;color:#f3ebdf;padding:40px;display:flex;flex-direction:column;justify-content:space-between;gap:32px;position:relative;overflow:hidden}
 .al::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 22px,rgba(255,255,255,.035) 22px 44px)}
 .al>*{position:relative}.al .logo{color:#f3ebdf}
@@ -254,3 +254,12 @@ dialog iframe,dialog video{width:100%;height:100%;border:0}
 .sp .cd code{font-size:.8rem;word-break:break-all;color:var(--ink)}
 .sp .num{font-weight:800;font-size:1.05rem}
 .sp-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+
+/* Very small phones (≤380px): tighten gutters and keep the waitlist band from overflowing */
+@media(max-width:380px){
+    .w{padding:0 16px}
+    .fg{gap:24px}
+    .band{margin:0 14px;padding:48px 20px}
+    .band input{min-width:0}
+    .band .btn{width:100%}
+}
