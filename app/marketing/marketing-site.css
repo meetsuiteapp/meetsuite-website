@@ -24,8 +24,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:va
 header.s{border-color:var(--ln);box-shadow:0 4px 20px rgba(43,33,24,.08)}
 nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:18px}
 .logo{display:flex;gap:10px;align-items:center;font-weight:800;font-size:1.2rem;letter-spacing:-.02em}
-.mk{width:28px;height:28px;border-radius:50%;background:var(--alt);border:1.5px solid #c9bba2;position:relative;flex:none;transition:transform .3s}
-.mk::after{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--ac)}
+.mk{width:28px;height:28px;background:url(/logo.svg) center/contain no-repeat;flex:none;transition:transform .3s}
 .logo:hover .mk{transform:scale(1.12)}
 .links{display:flex;gap:4px;align-items:center}
 .links>a,.dd>a{position:relative;padding:8px 13px;color:var(--mu);font-weight:500;font-size:.94rem;transition:color .2s;display:block}
@@ -66,7 +65,7 @@ nav{display:flex;align-items:center;justify-content:space-between;height:68px;ga
 .tiles i::after{content:"";position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:#8b93a8}
 .gl{background:var(--glass);border:1px solid rgba(150,130,100,.35);backdrop-filter:blur(20px);color:var(--ink)}
 .pb{position:relative;z-index:2;width:max-content;max-width:calc(100% - 20px);margin:14px auto 0;display:flex;gap:6px;align-items:center;padding:6px 10px;border-radius:99px;flex-wrap:wrap;justify-content:center}
-.pd{width:22px;height:22px;border-radius:50%;background:var(--alt);border:1.5px solid #c9bba2;position:relative}.pd::after{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--ac)}
+.pd{width:22px;height:22px;flex:none;background:url(/logo.svg) center/contain no-repeat}
 .tbn{height:28px;padding:0 13px;border:0;border-radius:99px;background:var(--chip);font:500 12px Inter,sans-serif;color:var(--ink);display:inline-flex;align-items:center}
 .tbn.st{background:var(--ac);color:var(--onac)}.tbn.rc{color:var(--okc);background:var(--okb)}
 .win{position:relative;z-index:2;width:min(580px,calc(100% - 24px));margin:16px auto 22px;border-radius:14px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35)}

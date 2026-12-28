@@ -208,18 +208,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .ms-logo {
   width: 24px;
   height: 24px;
-  border-radius: 50%;
-  background: var(--sand-300);
-  border: 1.5px solid #c9bba2;
-  display: grid;
-  place-items: center;
-}
-.ms-logo::after {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent);
+  flex: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Crect width='1024' height='1024' rx='230' fill='%23c2410c'/%3E%3Cpath d='M262 760V560a125 125 0 0 1 250 0V760M512 560a125 125 0 0 1 250 0V760' fill='none' stroke='%23fffcf6' stroke-width='98' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='387' cy='272' r='64' fill='%23fffcf6'/%3E%3Ccircle cx='637' cy='272' r='64' fill='%23ffc48a'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 .ms-window__actions {
   display: flex;
