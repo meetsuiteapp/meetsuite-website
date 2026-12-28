@@ -2,11 +2,8 @@ import { MEETING_ID_HEADER } from '@/lib/meeting-lifecycle';
 import { providerAccess } from '@/lib/provider-access';
 import { resolveTextModelForMode } from '@/lib/model-preference';
 import { buildCachedSolveMessages } from '@/lib/requesty-prompt-cache';
-import {
-    enforceSpeechPolicy,
-    type SpeechMode,
-    maxWordsForMode,
-} from '@business-suite/speech-policy';
+import { AnswerPolicyStream, type AnswerUpdate, type SpeechMode } from '@business-suite/speech-policy';
+import { withModelFallback } from '@/lib/model-fallback';
 import OpenAI from 'openai';
 import { NextRequest, NextResponse } from 'next/server';
 import { authenticateDevApiRequest } from '@/lib/dev-api-auth';
@@ -160,7 +157,16 @@ export async function POST(request: NextRequest) {
         let stream: Awaited<ReturnType<typeof createStream>>;
         let streamModel = model;
         try {
-            stream = await createStream(streamModel, streamMessages);
+            stream = wantsVision
+                ? await createStream(streamModel, streamMessages)
+                : await withModelFallback(streamModel, (modelId) =>
+                      createStream(
+                          modelId,
+                          modelId === model
+                              ? streamMessages
+                              : buildCachedSolveMessages(modelId, systemPromptForMode(mode), userContent),
+                      ),
+                  );
         } catch (primaryError) {
             if (!wantsVision && isPromptCacheUnsupportedError(primaryError)) {
                 console.warn(
@@ -179,7 +185,8 @@ export async function POST(request: NextRequest) {
                     throw primaryError;
                 }
                 console.warn(
-                    `[AI Stream] Vision primary (${streamModel}) failed, falling back to ${fallback}`,
+                    `[AI Stream] Vision primary (${streamModel}) failed, falling back to ${fallback}:`,
+                    primaryError instanceof Error ? primaryError.message : primaryError,
                 );
                 streamModel = fallback;
                 stream = await createStream(streamModel, streamMessages);
@@ -189,7 +196,7 @@ export async function POST(request: NextRequest) {
         }
 
         const encoder = new TextEncoder();
-        const maxWords = maxWordsForMode(mode);
+        const policy = new AnswerPolicyStream(mode);
 
         let cancelled = false;
         const abortUpstream = () => {
@@ -203,35 +210,25 @@ export async function POST(request: NextRequest) {
                 abortUpstream();
             },
             async start(controller) {
-                let accumulated = '';
+                const send = (update: AnswerUpdate | null) => {
+                    if (!update) return;
+                    const { content, replace } = update;
+                    controller.enqueue(encoder.encode(`data: ${JSON.stringify(replace ? { content, replace } : { content })}\n\n`));
+                };
                 try {
+                    let truncated = false;
                     for await (const chunk of stream) {
                         if (cancelled) return;
-                        const delta = chunk.choices?.[0]?.delta?.content;
-                        if (!delta) continue;
-                        accumulated += delta;
-                        const words = accumulated.trim().split(/\s+/).filter(Boolean);
-                        if (words.length >= maxWords) {
-                            const policyText = enforceSpeechPolicy(accumulated, mode);
-                            controller.enqueue(
-                                encoder.encode(`data: ${JSON.stringify({ content: policyText, replace: true })}\n\n`),
-                            );
-                            controller.enqueue(encoder.encode(`data: [DONE]\n\n`));
+                        const choice = chunk.choices?.[0];
+                        if (choice?.finish_reason === 'length') truncated = true;
+                        send(policy.push(choice?.delta?.content ?? ''));
+                        if (policy.done) {
                             abortUpstream();
-                            controller.close();
-                            return;
+                            break;
                         }
-                        controller.enqueue(
-                            encoder.encode(`data: ${JSON.stringify({ content: delta })}\n\n`),
-                        );
                     }
                     if (cancelled) return;
-                    const finalText = enforceSpeechPolicy(accumulated, mode);
-                    if (finalText !== accumulated.trim()) {
-                        controller.enqueue(
-                            encoder.encode(`data: ${JSON.stringify({ content: finalText, replace: true })}\n\n`),
-                        );
-                    }
+                    send(policy.finish(truncated));
                     controller.enqueue(encoder.encode(`data: [DONE]\n\n`));
                     controller.close();
                 } catch {

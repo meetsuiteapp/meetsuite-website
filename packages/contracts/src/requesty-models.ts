@@ -1,11 +1,11 @@
 /** Requesty model registry — curated defaults with optional `REQUESTY_MODELS` JSON merge (env wins). */
 
 /**
- * OfferLetter-aligned Requesty slugs — keep in sync with
- * OfferLetter Website/lib/ai-model-routing.ts
+ * Requesty slugs, originally aligned with OfferLetter Website/lib/ai-model-routing.ts.
+ * `visionCoding` differs on purpose: the router retired openai-responses/gpt-5.2-codex (404, December 2026).
  */
 export const OFFERLETTER_REQUESTY_MODEL_SLUGS = {
-    visionCoding: 'openai-responses/gpt-5.2-codex',
+    visionCoding: 'openai/gpt-5.4',
     visionCodingFallback: 'anthropic/claude-opus-4-7',
     technicalQa: 'anthropic/claude-sonnet-4-6',
     behavioral: 'openai/gpt-5.4',
@@ -39,12 +39,13 @@ export interface RequestyModelPreferenceEntry {
 /** Fallback registry when env/JSON unavailable — labels mirror MeetSuite curated JSON picker rows. */
 export const DEFAULT_REQUESTY_MODEL_PREFERENCES: readonly RequestyModelPreferenceEntry[] = [
     { label: 'Automatic (recommended)', kind: 'default', supportsCaching: true, picker: true },
+    // Retired. Kept out of the picker so installed apps that still send this label get a working model.
     {
         label: 'GPT-5.2 Codex',
         kind: 'custom',
         model: OFFERLETTER_REQUESTY_MODEL_SLUGS.visionCoding,
         supportsCaching: true,
-        picker: true,
+        picker: false,
     },
     {
         label: 'Claude Opus 4.7',

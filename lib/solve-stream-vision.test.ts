@@ -40,10 +40,10 @@ describe('resolveVisionModel', () => {
         else process.env.REQUESTY_VISION_FALLBACK_MODEL = prev;
     });
 
-    it('defaults to OfferLetter visionCoding when unset', () => {
+    it('defaults to an available image model when unset', () => {
         const prev = process.env.REQUESTY_VISION_MODEL;
         delete process.env.REQUESTY_VISION_MODEL;
-        expect(resolveVisionModel(undefined)).toBe('openai-responses/gpt-5.2-codex');
+        expect(resolveVisionModel(undefined)).toBe('openai/gpt-5.4');
         if (prev === undefined) delete process.env.REQUESTY_VISION_MODEL;
         else process.env.REQUESTY_VISION_MODEL = prev;
     });

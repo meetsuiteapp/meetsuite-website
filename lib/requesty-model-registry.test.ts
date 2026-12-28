@@ -54,7 +54,6 @@ describe('loadRequestyModelRegistry', () => {
         expect(registry.find((e) => e.kind === 'glance')?.model).toBe('openai/gpt-5.4-mini');
         expect(loadRequestyPickerModels().map((e) => e.label)).toEqual([
             'Automatic (recommended)',
-            'GPT-5.2 Codex',
             'Claude Opus 4.7',
             'Claude Sonnet 4.6',
             'GPT-5.4',

@@ -9,10 +9,10 @@
   {
     "label": "GPT-5.2 Codex",
     "kind": "custom",
-    "model": "openai-responses/gpt-5.2-codex",
+    "model": "openai/gpt-5.4",
     "supportsCaching": true,
-    "picker": true,
-    "notes": "Vision/coding primary (OfferLetter visionCoding)."
+    "picker": false,
+    "notes": "Retired by the router. Hidden; keeps installed apps that still send this label working."
   },
   {
     "label": "Claude Opus 4.7",
@@ -81,7 +81,7 @@
   {
     "label": "MeetSuite · Vision",
     "kind": "custom",
-    "model": "openai-responses/gpt-5.2-codex",
+    "model": "openai/gpt-5.4",
     "supportsCaching": true,
     "picker": false,
     "notes": "Screenshot solve primary; override REQUESTY_VISION_MODEL."

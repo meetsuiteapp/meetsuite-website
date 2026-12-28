@@ -44,7 +44,7 @@ it('retries vision solve with opus fallback when primary model fails', async () 
     const response = await POST(request);
     const body = await response.text();
     expect(mocks.create).toHaveBeenCalledTimes(2);
-    expect(mocks.create.mock.calls[0][0].model).toBe('openai-responses/gpt-5.2-codex');
+    expect(mocks.create.mock.calls[0][0].model).toBe('openai/gpt-5.4');
     expect(mocks.create.mock.calls[1][0].model).toBe('anthropic/claude-opus-4-7');
     expect(body).toContain('pricing on screen');
 });

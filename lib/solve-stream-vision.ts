@@ -1,3 +1,4 @@
+import { OFFERLETTER_REQUESTY_MODEL_SLUGS } from '@business-suite/contracts';
 import type { ChatCompletionMessageParam } from 'openai/resources/chat/completions';
 
 const MAX_IMAGE_BASE64_CHARS = 2_800_000;
@@ -36,10 +37,10 @@ export function buildVisionUserMessages(
     ];
 }
 
-/** Synced from OfferLetter REQUESTY_MODELS.visionCoding */
-export const DEFAULT_VISION_MODEL = 'openai-responses/gpt-5.2-codex';
-/** Synced from OfferLetter REQUESTY_MODELS.visionCodingFallback */
-export const DEFAULT_VISION_FALLBACK_MODEL = 'anthropic/claude-opus-4-7';
+/** Screen capture primary: must accept images through the router's chat API. */
+export const DEFAULT_VISION_MODEL = OFFERLETTER_REQUESTY_MODEL_SLUGS.visionCoding;
+/** From a different provider, so one outage cannot take both down. */
+export const DEFAULT_VISION_FALLBACK_MODEL = OFFERLETTER_REQUESTY_MODEL_SLUGS.visionCodingFallback;
 
 export function resolveVisionModel(explicitModel: string | undefined): string {
     const fromEnv = process.env.REQUESTY_VISION_MODEL?.trim();

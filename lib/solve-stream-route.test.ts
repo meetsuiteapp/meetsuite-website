@@ -99,3 +99,40 @@ it('uses typed-chat user framing for explain mode', async () => {
     expect(JSON.stringify(user.content)).toContain('User question (typed in chat during the call)');
     expect(JSON.stringify(user.content)).toContain('Summarize objections');
 });
+
+/** What the desktop shows after applying every event, in order. */
+function visibleText(body: string) {
+    return body.split('\n\n').filter(line => line.startsWith('data: {')).map(line => JSON.parse(line.slice(6)) as { content: string; replace?: boolean })
+        .reduce((text, event) => (event.replace ? event.content : text + event.content), '');
+}
+const answerRequest = (mode: string) => new NextRequest('http://localhost/api/ai/solve-stream', { method: 'POST', body: JSON.stringify({ question: 'Timeline?', mode }) });
+
+it('finishes the sentence at the word target, then cancels the provider', async () => {
+    const controller = new AbortController();
+    const sentence = "It's a six-week rollout in three phases, and after launch you'll have a named success manager for the first 90 days.";
+    let produced = 0;
+    mocks.create.mockResolvedValue({ controller, async *[Symbol.asyncIterator]() {
+        for (const piece of (sentence + ' ' + 'More text follows here. '.repeat(20)).match(/.{1,4}/gs)!) { produced++; yield delta(piece); }
+    } });
+    const body = await (await POST(answerRequest('glance'))).text();
+    expect(visibleText(body)).toBe(sentence);
+    expect(body).toContain('[DONE]');
+    expect(controller.signal.aborted).toBe(true);
+    expect(produced).toBeLessThan(sentence.length / 4 + 3);
+});
+
+it('drops an unfinished sentence when the provider stops at its token limit', async () => {
+    mocks.create.mockResolvedValue({ controller: new AbortController(), async *[Symbol.asyncIterator]() {
+        yield delta('We can do Friday. The next'); yield { choices: [{ delta: {}, finish_reason: 'length' }] };
+    } });
+    expect(visibleText(await (await POST(answerRequest('speak'))).text())).toBe('We can do Friday.');
+});
+
+it('answers on the default model when the chosen model was retired', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    mocks.create.mockRejectedValueOnce(Object.assign(new Error('404 model is no longer available'), { status: 404 }))
+        .mockResolvedValue({ controller: new AbortController(), async *[Symbol.asyncIterator]() { yield delta('Still here.'); } });
+    const response = await POST(answerRequest('glance'));
+    expect(visibleText(await response.text())).toBe('Still here.');
+    expect(mocks.create.mock.calls.map(([args]) => args.model)).toEqual(['openai/gpt-5.4-mini', 'anthropic/claude-sonnet-4-6']);
+});
