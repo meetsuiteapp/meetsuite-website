@@ -9,7 +9,15 @@ import { pathToFileURL } from 'node:url';
  */
 const REFERENCE = pathToFileURL(path.resolve(__dirname, '..', 'figma design', 'MeetSuite - Every client call, prepared and followed up.html')).href;
 const WIDTHS = [1440, 1280, 1100, 1024, 941, 390];
-const NAV_ITEMS = 'header .links > a, header .links > .dd > a';
+/**
+ * Two deliberate differences from the reference, applied to it before comparing so everything else stays strict:
+ * the mobile-only "Sign in" link no longer leaks into the desktop nav (it duplicated the header button), and on
+ * small screens the trial button lives in the menu (`.mo.p`, tested separately) instead of the header.
+ */
+const INTENTIONAL_CHANGES = `
+@media (min-width: 941px) { header .links > a.mo { display: none !important; } }
+@media (max-width: 940px) { header .act .btn.p { display: none !important; } }`;
+const NAV_ITEMS = 'header .links > a:not(.mo.p), header .links > .dd > a';
 
 type Box = { x: number; y: number; width: number; height: number };
 const round = (b: Box) => ({ x: Math.round(b.x), y: Math.round(b.y), width: Math.round(b.width), height: Math.round(b.height) });
@@ -25,7 +33,7 @@ test.describe('header and footer match the approved design', () => {
             await page.goto('/'); await page.waitForTimeout(400);
             const reference = await context.newPage();
             await reference.setViewportSize({ width, height: 900 });
-            await reference.goto(REFERENCE); await reference.waitForTimeout(400);
+            await reference.goto(REFERENCE); await reference.addStyleTag({ content: INTENTIONAL_CHANGES }); await reference.waitForTimeout(400);
             for (const selector of ['header', 'header .logo', NAV_ITEMS, 'header .act > *']) {
                 const [live, ref] = [await boxes(page, selector), await boxes(reference, selector)];
                 expect(live.length, `${selector} count`).toBe(ref.length);
@@ -39,6 +47,20 @@ test.describe('header and footer match the approved design', () => {
             await reference.close();
         });
     }
+
+    test('the trial button is in the menu on mobile and in the header on desktop', async ({ page }) => {
+        const inMenu = page.locator('header .links > a.mo.p');
+        const inHeader = page.locator('header .act .btn.p');
+        await page.setViewportSize({ width: 390, height: 844 });
+        await page.goto('/');
+        await expect(inHeader).toBeHidden();
+        await page.locator('header .act button').last().click();
+        await expect(inMenu).toBeVisible();
+        await expect(inMenu).toHaveAttribute('href', '/signup');
+        await page.setViewportSize({ width: 1280, height: 900 });
+        await expect(inMenu).toBeHidden();
+        await expect(inHeader).toBeVisible();
+    });
 
     test('no header item wraps onto a second line on desktop widths', async ({ page }) => {
         for (const width of [1440, 1280, 1100]) {
